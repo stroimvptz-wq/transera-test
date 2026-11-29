@@ -3,7 +3,7 @@ const { test, expect } = require('playwright/test');
 test.beforeEach(async ({ page }) => {
   await page.route('https://functions.yandexcloud.net/**',route=>route.fulfill({json:{ok:true,user:{email:'browser-tests@example.test',full_name:'Проверка'},verified:true,subscription:{active:true}}}));
   await page.addInitScript(()=>sessionStorage.setItem('business-start-entered','true'));await page.goto('/');
-  await page.waitForFunction(()=>typeof db!=='undefined'&&db&&document.querySelector('.unified-grid'));
+  await page.waitForFunction(()=>typeof db!=='undefined'&&db&&document.querySelector('[data-shell-navigation]'));
   await page.evaluate(()=>{document.getElementById('landing').hidden=true;sessionStorage.setItem('business-ai-test2-auth-token','isolated-fixture');currentUser={email:'browser-tests@example.test',full_name:'Проверка'};transeraAccess={state:'active'};page='home';render();});
 });
 test('digits append and Backspace works in current calculator fields',async({page})=>{
@@ -18,7 +18,7 @@ test('calculation updates while focus stays on the active field',async({page})=>
  const rate=page.locator('[data-field="rate"]');await rate.fill('');await rate.pressSequentially('50');await expect(rate).toHaveValue('50');await expect(page.locator('#live-results')).toContainText(/50\s000/);
 });
 test('appearance saves independently of profile and survives page reload',async({page})=>{
- await page.locator('.champagne-profile-link[data-page="account"]').click();await page.locator('[data-account-tab="appearance"]').click();await page.locator('[data-preview-theme="light"]').click();await expect(page.locator('html')).toHaveAttribute('data-theme','light');await page.locator('#appearance-form [type="submit"]').click();await expect(page.locator('#appearance-status')).toHaveText('Оформление сохранено.');expect(await page.evaluate(()=>localStorage.getItem('biznes-ai-appearance:browser-tests@example.test'))).toBe('light');
+ await page.locator('.replacement-side-bottom [data-page=account][data-page="account"]').click();await page.locator('[data-account-tab="appearance"]').click();await page.locator('[data-preview-theme="light"]').click();await expect(page.locator('html')).toHaveAttribute('data-theme','light');await page.locator('#appearance-form [type="submit"]').click();await expect(page.locator('#appearance-status')).toHaveText('Оформление сохранено.');expect(await page.evaluate(()=>localStorage.getItem('biznes-ai-appearance:browser-tests@example.test'))).toBe('light');
  await page.locator('[data-account-tab="profile"]').click();await expect(page.locator('[data-profile-edit]')).toBeVisible();await page.reload();await page.evaluate(()=>{sessionStorage.setItem('business-ai-test2-auth-token','isolated-fixture');currentUser={email:'browser-tests@example.test',full_name:'Проверка'};document.getElementById('landing').hidden=true;transeraAccess={state:'active'};render();});await expect(page.locator('html')).toHaveAttribute('data-theme','light');
 });
 

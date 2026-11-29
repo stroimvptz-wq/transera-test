@@ -9,3 +9,6 @@ html,body.replacement-shell{height:100%;margin:0}.replacement-shell{overflow:hid
 .replacement-shell .ai-chat-prompt-label textarea{min-height:96px}.replacement-shell .ai-chat-composer{max-height:calc(var(--replacement-height,100dvh) - 120px);overflow:auto}@media(max-width:900px){.replacement-shell:has(.ai-chat-composer textarea:focus) .replacement-chat-welcome{display:none}}
 
 .replacement-shell [data-shell-navigation] svg,.replacement-side-bottom svg{display:inline-block;width:22px;height:22px;vertical-align:middle;flex:0 0 22px}.replacement-side-bottom button{display:flex;align-items:center;gap:10px}.replacement-shell [data-shell-navigation] button[aria-current=page]>span{color:var(--gold)}
+
+/* Override the legacy advertising-only sidebar rule for the agreed navigation. */
+html[data-theme] body.replacement-shell .app>.sidebar>.replacement-brand,html[data-theme] body.replacement-shell .app>.sidebar>[data-shell-navigation],html[data-theme] body.replacement-shell .app>.sidebar>.replacement-side-bottom{display:flex!important}
