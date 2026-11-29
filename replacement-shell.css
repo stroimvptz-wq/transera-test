@@ -12,3 +12,12 @@ html,body.replacement-shell{height:100%;margin:0}.replacement-shell{overflow:hid
 
 /* Override the legacy advertising-only sidebar rule for the agreed navigation. */
 html[data-theme] body.replacement-shell .app>.sidebar>.replacement-brand,html[data-theme] body.replacement-shell .app>.sidebar>[data-shell-navigation],html[data-theme] body.replacement-shell .app>.sidebar>.replacement-side-bottom{display:flex!important}
+
+/* Keep the content area within the agreed viewport after removing the old top bar. */
+.replacement-shell #content{margin:0;max-width:none;min-height:calc(var(--replacement-height,100dvh) - 78px)}
+@media(max-width:900px){.replacement-shell #content{min-height:calc(var(--replacement-height,100dvh) - 108px)}}
+
+/* The original top bar is replaced by the agreed sidebar and compact clock. */
+body.replacement-shell .champagne-topbar{display:none!important}
+.replacement-shell:not([data-replacement-tool=home]) #content{min-height:calc(var(--replacement-height,100dvh) - 98px)}
+@media(max-width:900px){.replacement-shell:not([data-replacement-tool=home]) #content{min-height:calc(var(--replacement-height,100dvh) - 128px)}}
