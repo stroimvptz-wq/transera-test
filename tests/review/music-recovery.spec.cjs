@@ -1,3 +1,4 @@
+const {fillField}=require('./parameters.cjs');
 const {test,expect}=require('playwright/test');
 const email='recovery@example.test';
 async function setup(page,{read='missing',recover='closed',quoteError=false}={}){
@@ -27,7 +28,7 @@ async function setup(page,{read='missing',recover='closed',quoteError=false}={})
 const create=page=>page.locator('[data-music-form] [type=submit]');
 async function open(page){await page.locator('[data-shell-navigation] [data-unified-tool=song]').click();await expect(page.locator('[data-music-model]')).toContainText('Suno');}
 test('failed authentication followed by safe closure unlocks music without a second generation',async({page})=>{
- const calls=await setup(page);await open(page);await page.locator('[name=prompt]').fill('Песня о море');await create(page).click();
+ const calls=await setup(page);await open(page);await fillField(page,page.locator('[name=prompt]'),'Песня о море');await create(page).click();
  await expect(create(page)).toBeEnabled();await expect(page.locator('.music-tracks')).toContainText('закрыт без списания');expect(calls.generate).toBe(1);expect(calls.recover).toBe(1);
  expect(await page.evaluate(()=>BUSINESS_MUSIC.isBusy())).toBeFalsy();await page.reload();await page.evaluate(email=>{currentUser={email};render();},email);await open(page);await expect(create(page)).toBeEnabled();await expect(page.locator('[name=prompt]')).toHaveValue('Песня о море');expect(calls.generate).toBe(1);
  // Only the user's next explicit submit creates a fresh ID.
@@ -37,11 +38,11 @@ test('old stuck draft is recovered when the music section is reopened',async({pa
  const calls=await setup(page);await page.evaluate(email=>BUSINESS_DEVICE_DRAFTS.set('music',{draft:{model:'suno/generate',prompt:'Сохранённая песня'},job:{id:'legacy-music-request-1234',status:'uncertain'}},email),email);await open(page);await expect(create(page)).toBeEnabled();await expect(page.locator('[name=prompt]')).toHaveValue('Сохранённая песня');expect(calls.generate).toBe(0);expect(calls.recover).toBe(1);
 });
 for(const mode of ['pending','auth','generic404'])test('unconfirmed or existing request stays protected: '+mode,async({page})=>{
- const calls=await setup(page,{read:mode});await open(page);await page.locator('[name=prompt]').fill('Песня');await create(page).click();await expect.poll(()=>calls.read).toBeGreaterThan(0);await expect(create(page)).toBeDisabled();expect(calls.generate).toBe(1);expect(calls.recover).toBe(0);
+ const calls=await setup(page,{read:mode});await open(page);await fillField(page,page.locator('[name=prompt]'),'Песня');await create(page).click();await expect.poll(()=>calls.read).toBeGreaterThan(0);await expect(create(page)).toBeDisabled();expect(calls.generate).toBe(1);expect(calls.recover).toBe(0);
 });
 for(const state of ['error','pending'])test('failed closure or a create found during reconciliation never unlocks: '+state,async({page})=>{
- const calls=await setup(page,{recover:state});await open(page);await page.locator('[name=prompt]').fill('Песня');await create(page).click();await expect.poll(()=>calls.recover).toBe(1);await expect(create(page)).toBeDisabled();expect(calls.generate).toBe(1);
+ const calls=await setup(page,{recover:state});await open(page);await fillField(page,page.locator('[name=prompt]'),'Песня');await create(page).click();await expect.poll(()=>calls.recover).toBe(1);await expect(create(page)).toBeDisabled();expect(calls.generate).toBe(1);
 });
 test('quote failure unlocks without sending a generation or recovery request',async({page})=>{
- const calls=await setup(page,{quoteError:true});await open(page);await page.locator('[name=prompt]').fill('Песня');await create(page).click();await expect(page.locator('[data-music-form] [role=alert]')).toContainText('Не удалось проверить вход');await expect(create(page)).toBeEnabled();expect(calls.generate).toBe(0);expect(calls.recover).toBe(0);
+ const calls=await setup(page,{quoteError:true});await open(page);await fillField(page,page.locator('[name=prompt]'),'Песня');await create(page).click();await expect(page.locator('[data-music-form] [role=alert]')).toContainText('Не удалось проверить вход');await expect(create(page)).toBeEnabled();expect(calls.generate).toBe(0);expect(calls.recover).toBe(0);
 });
