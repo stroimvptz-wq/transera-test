@@ -15,3 +15,7 @@
 .selected-model-description{font-size:12px;line-height:1.4;max-width:600px}.ai-chat-main>header{flex-wrap:wrap}
 
 [data-music-form] label.music-mode-choice{display:flex;align-items:center;gap:12px;padding:12px;margin:10px 0;border:1px solid var(--line,#bfa77b);border-radius:9px;cursor:pointer}[data-music-form] label.music-mode-choice input[type=checkbox]{width:18px;height:18px;min-height:0;flex:0 0 18px;margin:0}[data-music-form] .music-mode-choice span{min-width:0}[data-music-form] .music-mode-choice strong{display:block;font-size:inherit}[data-music-form] .music-mode-choice small{display:block;margin-top:4px;color:var(--muted);font-weight:400}[data-music-form] label.music-mode-choice:has(input:checked){border-color:var(--gold,#d2aa6d)}
+
+.model-rate:empty{display:none}
+
+.ai-history-row{display:flex;align-items:center;gap:6px}.ai-history-row .ai-history-item{flex:1;min-width:0}.ai-history-row>[data-chat-remove]{flex:0 0 auto;font-size:12px;padding:6px}

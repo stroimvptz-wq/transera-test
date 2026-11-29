@@ -1,0 +1,1 @@
+.native-media-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}.ai-page [data-media-form] label[hidden]{display:none!important}.native-media-fields label{min-width:0}.native-media-fields select{width:100%}
