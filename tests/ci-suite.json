@@ -27,7 +27,7 @@
     "tests/review/navigation.cjs": "ab4d44f013a83921437fa006874643e8197adc8868a9bf106976feffe48a3ca0",
     "tests/review/new-features.spec.cjs": "980ed1f5ed2819d64a96d9d2ed4f80cec09e771d4bb805d318734d0050eb1e42",
     "tests/review/numeric-regression.spec.cjs": "cd1d855d8610ef955788be1123a2cd28ce863f85c76f3ea3ac15c6775714cf5b",
-    "tests/review/parameters.cjs": "f517cf2792140ce760ee300a6ef409bf294e9cbdf080b52355adb6a15ac18679",
+    "tests/review/parameters.cjs": "86abde8f662cc5f00a3e32ba3ec803bb523bd65df7d378c15688d00222c4d18a",
     "tests/review/persistent-workspace.spec.cjs": "178b660b42716d56f959082767b4f39a7af6b13d5a53e0c2314d9a7c045a961e",
     "tests/review/photo.spec.cjs": "b441f0c50672c1b4938a536ca32eb58263642ed82b6696676cb022afeaae4e34",
     "tests/review/platform.spec.cjs": "890d14e81b9306c7280fc595f540e45e4ca08463551e5c02beb9415ae616cafe",
@@ -42,5 +42,5 @@
     "tests/review/workspace-update.spec.cjs": "5fb88d8b4f631c8cd77ba423d06cc52fd2c5d60228612f83353e4567a7c65503",
     "tests/site-contract.test.cjs": "23c1f8288e13d6164b6786059ffdc88d979286b7cf307cb0da030d385b8a4b4f"
   },
-  "suiteSha256": "23c014d212daa41b406d8512e6004ddf64a048b24a21542fb2c703b5778f7389"
+  "suiteSha256": "aed5dffcc2cdb8d0ab9ffcee1529c5789d6b84ad77cfff01b9197e2383399b23"
 }
