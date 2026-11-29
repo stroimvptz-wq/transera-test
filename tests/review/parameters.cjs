@@ -7,3 +7,5 @@ async function revealControl(page,field){const inSidebar=await field.evaluate(el
 async function clickControl(page,field){await revealControl(page,field);await field.click();}
 module.exports.clickControl=clickControl;
 module.exports.revealControl=revealControl;
+async function expectVisibleControl(page,field){await revealControl(page,field);await require('playwright/test').expect(field).toBeVisible();}
+module.exports.expectVisibleControl=expectVisibleControl;

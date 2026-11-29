@@ -1,3 +1,4 @@
+const {expectVisibleControl}=require('./parameters.cjs');
 const {clickControl}=require('./parameters.cjs');
 const { test, expect } = require('playwright/test');
 // Isolated UI fixtures: browser tests never sign in to, or write to, the live database.
@@ -20,6 +21,6 @@ test('calculation updates while focus stays on the active field',async({page})=>
 });
 test('appearance saves independently of profile and survives page reload',async({page})=>{
  await clickControl(page,page.locator('.replacement-side-bottom [data-page=account][data-page="account"]'));await clickControl(page,page.locator('[data-account-tab="appearance"]'));await clickControl(page,page.locator('[data-preview-theme="light"]'));await expect(page.locator('html')).toHaveAttribute('data-theme','light');await clickControl(page,page.locator('#appearance-form [type="submit"]'));await expect(page.locator('#appearance-status')).toHaveText('Оформление сохранено.');expect(await page.evaluate(()=>localStorage.getItem('biznes-ai-appearance:browser-tests@example.test'))).toBe('light');
- await clickControl(page,page.locator('[data-account-tab="profile"]'));await expect(page.locator('[data-profile-edit]')).toBeVisible();await page.reload();await page.evaluate(()=>{sessionStorage.setItem('business-ai-test2-auth-token','isolated-fixture');currentUser={email:'browser-tests@example.test',full_name:'Проверка'};document.getElementById('landing').hidden=true;transeraAccess={state:'active'};render();});await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+ await clickControl(page,page.locator('[data-account-tab="profile"]'));await expectVisibleControl(page,page.locator('[data-profile-edit]'));await page.reload();await page.evaluate(()=>{sessionStorage.setItem('business-ai-test2-auth-token','isolated-fixture');currentUser={email:'browser-tests@example.test',full_name:'Проверка'};document.getElementById('landing').hidden=true;transeraAccess={state:'active'};render();});await expect(page.locator('html')).toHaveAttribute('data-theme','light');
 });
 
