@@ -1,5 +1,6 @@
 /* Frontend compatibility only. Existing endpoints and server billing remain authoritative. */
 'use strict';
+window.BUSINESS_LEGACY_API_LIMITS=Object.freeze({speechTextUnits:6000});
 (()=>{
  const original=window.BUSINESS_PLATFORM_API,owner=()=>String(currentUser?.email||'guest').trim().toLowerCase(),store=()=>window.BUSINESS_DEVICE_DRAFTS;
  const rates=window.BUSINESS_LEGACY_SPEECH_RATES||{};
