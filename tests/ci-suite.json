@@ -17,7 +17,7 @@
     "tests/review/document-preview.spec.cjs": "005715fda5d64a18670ff3f2a43c6519cf10877091a4ed03d5b2954001e8bf37",
     "tests/review/editor-compatible.spec.cjs": "5e3a956109949098b0db328b5232b90106ebba4b8d22e3489fdef8479b9b0717",
     "tests/review/features.spec.cjs": "85d59d150e421c979586078503a1125ab1ea212273361c767d46723b3e2242aa",
-    "tests/review/final-delivery.spec.cjs": "2d2246ecaf800d1c591aa4b49d6083948fb5f976d8684d5c1d6d209b897a837d",
+    "tests/review/final-delivery.spec.cjs": "36b7b1d8562118cf6191acfa6c5f184e7439c9973dac5e9fa37a5f16af2b3bd5",
     "tests/review/final-options.json": "fdcf511a5300dc89138d54178915913aeaba24a48eb3a076a51a72e06a54958f",
     "tests/review/home-menu.spec.cjs": "682160b37ff72a25cf84b22fa48008b6ef1c640aee5c5aa4e1186501b93c2824",
     "tests/review/layout.spec.cjs": "3b30053615462e63f3323d7a21b6a76752e90e8c69648e328ccfcd424db19ec7",
@@ -25,9 +25,9 @@
     "tests/review/music-labels.spec.cjs": "61aeaf4831c8dee274d074d693b8b2f85a7730f1eda6b9497555b20772cbf789",
     "tests/review/music-recovery.spec.cjs": "7a07cee7d0403ef3b751df5761f7a05a43a34dfebea57115c2d9fd38d8e02d38",
     "tests/review/navigation.cjs": "ab4d44f013a83921437fa006874643e8197adc8868a9bf106976feffe48a3ca0",
-    "tests/review/new-features.spec.cjs": "a09dd378bfd6d093161bc1ecf4d129f23c5fe5eb568cacdd311c4dc3c061dc78",
+    "tests/review/new-features.spec.cjs": "980ed1f5ed2819d64a96d9d2ed4f80cec09e771d4bb805d318734d0050eb1e42",
     "tests/review/numeric-regression.spec.cjs": "cd1d855d8610ef955788be1123a2cd28ce863f85c76f3ea3ac15c6775714cf5b",
-    "tests/review/parameters.cjs": "c4fe9f8008690045843befbcfbe2a70dd1c8cba2eb7ea32b8730dc706d529085",
+    "tests/review/parameters.cjs": "19c7432d33ce8e38bb2b57d2c8680a4fcae1ba051646c4f795d192375355f420",
     "tests/review/persistent-workspace.spec.cjs": "178b660b42716d56f959082767b4f39a7af6b13d5a53e0c2314d9a7c045a961e",
     "tests/review/photo.spec.cjs": "b441f0c50672c1b4938a536ca32eb58263642ed82b6696676cb022afeaae4e34",
     "tests/review/platform.spec.cjs": "890d14e81b9306c7280fc595f540e45e4ca08463551e5c02beb9415ae616cafe",
@@ -42,5 +42,5 @@
     "tests/review/workspace-update.spec.cjs": "5fb88d8b4f631c8cd77ba423d06cc52fd2c5d60228612f83353e4567a7c65503",
     "tests/site-contract.test.cjs": "23c1f8288e13d6164b6786059ffdc88d979286b7cf307cb0da030d385b8a4b4f"
   },
-  "suiteSha256": "fa1722f4ff328a35c46bef762fe3f481e0cdbe782c5acf5f36b3dacbc742fa6a"
+  "suiteSha256": "dc0eb088e289d29515b9419d870aaaf0406efcedef7d6a0c4d56d285627a17e3"
 }
