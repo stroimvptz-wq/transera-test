@@ -25,7 +25,7 @@ async function setup(page,{read='missing',recover='closed',quoteError=false}={})
  return calls;
 }
 const create=page=>page.locator('[data-music-form] [type=submit]');
-async function open(page){await page.locator('.unified-grid [data-unified-tool=song]').click();await expect(page.locator('[data-music-model]')).toContainText('Suno');}
+async function open(page){await page.locator('[data-shell-navigation] [data-unified-tool=song]').click();await expect(page.locator('[data-music-model]')).toContainText('Suno');}
 test('failed authentication followed by safe closure unlocks music without a second generation',async({page})=>{
  const calls=await setup(page);await open(page);await page.locator('[name=prompt]').fill('Песня о море');await create(page).click();
  await expect(create(page)).toBeEnabled();await expect(page.locator('.music-tracks')).toContainText('закрыт без списания');expect(calls.generate).toBe(1);expect(calls.recover).toBe(1);
