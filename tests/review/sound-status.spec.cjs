@@ -1,0 +1,14 @@
+const {test,expect}=require('playwright/test');const {openUnifiedTool}=require('./navigation.cjs');const {fillField,clickControl}=require('./parameters.cjs');
+for(const tool of ['song','audio'])test(tool+' shows pending, ready and failure on main screen without opening history or regenerating',async({page})=>{
+ let creates=0,complete=false;await page.route('https://functions.yandexcloud.net/**',route=>{const req=route.request(),u=new URL(req.url()),path=u.searchParams.get('route'),body=req.method()==='POST'?req.postDataJSON():null;let data={ok:true,verified:true,enabled:true,generationEnabled:true,availableMicro:500000000,history:[],requests:[],chats:[],options:[]};
+ if(path==='/music/catalog')data.models=[{id:'suno/generate',title:'Suno',mode:'song',description:'Песни',maxChargeMicro:30000000}];
+ if(path==='/audio/catalog')data.models=[{id:'eleven_flash_v2_5',name:'ElevenLabs',available:true,audio:{profiles:[{operation:'speech',maxInputCharacters:6000,profiles:[{voice:'EXAVITQu4vr4xnSDxMaL',format:'mp3',minSpeed:1,maxSpeed:1}]}]}}];
+ if(path.endsWith('/quote'))data.maxChargeMicro=1000000;
+ if(path.endsWith('/generate')){creates++;data.request={id:body.id,status:'pending',outputs:[]};}
+ if(path.endsWith('/request'))data.request={id:u.searchParams.get('id'),status:complete?'complete':'pending',createdAt:'2026-11-30T05:00:00.000Z',result:{model:'eleven_flash_v2_5'},outputs:complete?[{index:0,title:'Готовая запись'}]:[]};
+ if(path==='/audio/content')data={ok:true,data:Buffer.from('ID3fixture').toString('base64'),size:10,nextOffset:10,done:true};
+ return route.fulfill({json:data});});
+ await page.goto('/');await page.evaluate(()=>{currentUser={email:'sound-status@example.test'};sessionStorage.setItem('business-ai-test2-auth-token','fixture');render();});await openUnifiedTool(page,tool);const form=page.locator(tool==='song'?'[data-music-form]':'[data-audio-form]');await fillField(page,form.locator('textarea'),'Спокойное море');await expect(form.locator('[type=submit]')).toBeEnabled();await clickControl(page,form.locator('[type=submit]'));
+ const status=page.locator('[data-native-job-status]');await expect(status).toContainText('Создаётся');await expect(status).toBeVisible();await expect(page.locator('[data-native-result-dialog]')).toBeHidden();complete=true;await expect(status).toContainText('Готово — открыть',{timeout:15000});await expect(status).toBeVisible();expect(creates).toBe(1);await status.getByRole('button').click();await expect(page.locator('[data-native-result-dialog]')).toBeVisible();await page.locator('[data-native-result-close]').click();
+ await page.evaluate(async tool=>{const bridge=tool==='song'?BUSINESS_MUSIC:BUSINESS_AUDIO,s=bridge.snapshot();await bridge.restore({...s,job:{id:'failed-sound-fixture',status:'failed',error:'Ошибка создания'}})},tool);await expect(status).toContainText('Не удалось создать');await expect(status).toBeVisible();expect(creates).toBe(1);
+});
