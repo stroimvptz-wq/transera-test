@@ -5,7 +5,7 @@
     "playwright.config.cjs": "5eaee8542caabfda97484525b28a267eae482de1c6b4ddfc0916fb6adccea77e",
     "tests/review/access.spec.cjs": "110db95f6e71e2c334a90d9770df27294cf6841367ca945b03dcf6e6c012104f",
     "tests/review/ai-payment-return.spec.cjs": "42e6f9c7283ae5dc4306f2136a74aef3e4d739d4428a66198ac2f8c22a94172a",
-    "tests/review/animate-tool.spec.cjs": "00c52c994f920ecb8a0a25adbe102d18eb1a184f78e9763f426e7371e1c9d0c1",
+    "tests/review/animate-tool.spec.cjs": "88debbbacdd514d72c541e97dd1e84c28855eafc805b3f36159482746ee75da5",
     "tests/review/approved-polish.spec.cjs": "19b243c428fc89ca8d76854ca443c83f08a029458735d0012df7196ad019d894",
     "tests/review/audio-options.json": "e9ab649b9491fd507e6073ba9b94e48575e8f084f40416e1f72ade04fb5da28c",
     "tests/review/audio-routing.spec.cjs": "e594abece68aa67457046a43df1c56f7c2389622a738d7079522dac10042d4f1",
@@ -44,5 +44,5 @@
     "tests/review/workspace-update.spec.cjs": "5fb88d8b4f631c8cd77ba423d06cc52fd2c5d60228612f83353e4567a7c65503",
     "tests/site-contract.test.cjs": "23c1f8288e13d6164b6786059ffdc88d979286b7cf307cb0da030d385b8a4b4f"
   },
-  "suiteSha256": "c9bb2ce247e2a2c0de48ff32c932cb2af91750e2741b59961e85eae701e6ad0b"
+  "suiteSha256": "1263e2db8c3bb2d07691d77322a2e97a28bfdcc49dd4b291c476044d2a1f889c"
 }
