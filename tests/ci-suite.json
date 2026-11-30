@@ -12,7 +12,7 @@
     "tests/review/autosave-home.spec.cjs": "d1ec14440b38360792a7d5587cc6472d8507b52cbf6f2bf248990360c8e0954a",
     "tests/review/chat-model-isolation.spec.cjs": "a44e6e922d9f0ef4f6fd00a76a28c831d9812b854a0e8a976d53aa9f2f48fc3a",
     "tests/review/chat-photo-input.spec.cjs": "6521ea2a7d1b9c20a8b654581de61683a0b3f512410b316467982445537cf211",
-    "tests/review/chat.spec.cjs": "1b8b9d29444d4a662fae7f25ec3f5a51538a7a136d8cf825057c04b5c1c3b25e",
+    "tests/review/chat.spec.cjs": "b90352a5eb597c14df8866033ca7cf44717e42243484a22e4ddc73eb8f82b30e",
     "tests/review/completion.spec.cjs": "57a17f75a1562061504efd9c0affeda37b664f7089edc4d4a1c023120d2df0e9",
     "tests/review/document-preview.spec.cjs": "005715fda5d64a18670ff3f2a43c6519cf10877091a4ed03d5b2954001e8bf37",
     "tests/review/editor-compatible.spec.cjs": "2cede01d5424a497d359a54134fab9bd6f911eb23948240ea137651f16946b82",
@@ -27,7 +27,7 @@
     "tests/review/navigation.cjs": "ab4d44f013a83921437fa006874643e8197adc8868a9bf106976feffe48a3ca0",
     "tests/review/new-features.spec.cjs": "980ed1f5ed2819d64a96d9d2ed4f80cec09e771d4bb805d318734d0050eb1e42",
     "tests/review/numeric-regression.spec.cjs": "cd1d855d8610ef955788be1123a2cd28ce863f85c76f3ea3ac15c6775714cf5b",
-    "tests/review/parameters.cjs": "86abde8f662cc5f00a3e32ba3ec803bb523bd65df7d378c15688d00222c4d18a",
+    "tests/review/parameters.cjs": "4572fce49e2f69d6ad8188eb15e7df4e74e9577b2cfa698f2b433cae914b8d99",
     "tests/review/persistent-workspace.spec.cjs": "178b660b42716d56f959082767b4f39a7af6b13d5a53e0c2314d9a7c045a961e",
     "tests/review/photo.spec.cjs": "b441f0c50672c1b4938a536ca32eb58263642ed82b6696676cb022afeaae4e34",
     "tests/review/platform.spec.cjs": "890d14e81b9306c7280fc595f540e45e4ca08463551e5c02beb9415ae616cafe",
@@ -42,5 +42,5 @@
     "tests/review/workspace-update.spec.cjs": "5fb88d8b4f631c8cd77ba423d06cc52fd2c5d60228612f83353e4567a7c65503",
     "tests/site-contract.test.cjs": "23c1f8288e13d6164b6786059ffdc88d979286b7cf307cb0da030d385b8a4b4f"
   },
-  "suiteSha256": "aed5dffcc2cdb8d0ab9ffcee1529c5789d6b84ad77cfff01b9197e2383399b23"
+  "suiteSha256": "92795c3ced5c41c5248ead51d1623195efb8cfd131b89ed6659913b54cef6e1c"
 }

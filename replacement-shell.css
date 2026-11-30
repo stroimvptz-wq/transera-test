@@ -21,3 +21,7 @@ html[data-theme] body.replacement-shell .app>.sidebar>.replacement-brand,html[da
 body.replacement-shell .champagne-topbar{display:none!important}
 .replacement-shell:not([data-replacement-tool=home]) #content{min-height:calc(var(--replacement-height,100dvh) - 98px)}
 @media(max-width:900px){.replacement-shell:not([data-replacement-tool=home]) #content{min-height:calc(var(--replacement-height,100dvh) - 128px)}}
+
+/* A single playback control and concise composer help. */
+.replacement-shell .ai-chat-composer [data-ai-listen-draft],.replacement-shell .ai-chat-composer .chat-attachment-help{display:none!important}
+@media(max-width:900px){.replacement-shell,.replacement-shell #content,.replacement-shell .main{background-attachment:scroll!important;scroll-behavior:auto!important;overflow-anchor:none}.replacement-shell .ai-chat-layout,.replacement-shell .ai-chat-main{border:0!important;background:transparent!important;box-shadow:none!important}.replacement-shell .ai-chat-composer{flex-shrink:0}.replacement-shell .business-model-dialog{overscroll-behavior:contain}.replacement-shell:has(dialog[open]) .app>.main{overflow:hidden!important}}
