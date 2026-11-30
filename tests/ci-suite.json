@@ -6,13 +6,14 @@
     "tests/review/access.spec.cjs": "110db95f6e71e2c334a90d9770df27294cf6841367ca945b03dcf6e6c012104f",
     "tests/review/ai-payment-return.spec.cjs": "42e6f9c7283ae5dc4306f2136a74aef3e4d739d4428a66198ac2f8c22a94172a",
     "tests/review/animate-tool.spec.cjs": "00c52c994f920ecb8a0a25adbe102d18eb1a184f78e9763f426e7371e1c9d0c1",
+    "tests/review/approved-polish.spec.cjs": "19b243c428fc89ca8d76854ca443c83f08a029458735d0012df7196ad019d894",
     "tests/review/audio-options.json": "e9ab649b9491fd507e6073ba9b94e48575e8f084f40416e1f72ade04fb5da28c",
     "tests/review/audio-routing.spec.cjs": "e594abece68aa67457046a43df1c56f7c2389622a738d7079522dac10042d4f1",
     "tests/review/audit-fixes.spec.cjs": "3cad1f358be86ed8862747977e35090c79bbbd8530ef9182e133990ed6943437",
     "tests/review/autosave-home.spec.cjs": "d1ec14440b38360792a7d5587cc6472d8507b52cbf6f2bf248990360c8e0954a",
     "tests/review/chat-model-isolation.spec.cjs": "a44e6e922d9f0ef4f6fd00a76a28c831d9812b854a0e8a976d53aa9f2f48fc3a",
     "tests/review/chat-photo-input.spec.cjs": "6521ea2a7d1b9c20a8b654581de61683a0b3f512410b316467982445537cf211",
-    "tests/review/chat.spec.cjs": "cb97a7fa3748c50cc27a5edf54a660aa611342ec6376d41cc6e3ef2a83884786",
+    "tests/review/chat.spec.cjs": "16ac28a11c0d6ef5a6ab511f432abdca045159c55bbaf9bc3bc39c31d68c0cd8",
     "tests/review/completion.spec.cjs": "57a17f75a1562061504efd9c0affeda37b664f7089edc4d4a1c023120d2df0e9",
     "tests/review/document-preview.spec.cjs": "005715fda5d64a18670ff3f2a43c6519cf10877091a4ed03d5b2954001e8bf37",
     "tests/review/editor-compatible.spec.cjs": "7f4f0e10722098dfb40cd3f497eb84dd9adfe2daa00836a4af7f6f815a69a065",
@@ -27,7 +28,7 @@
     "tests/review/navigation.cjs": "ab4d44f013a83921437fa006874643e8197adc8868a9bf106976feffe48a3ca0",
     "tests/review/new-features.spec.cjs": "980ed1f5ed2819d64a96d9d2ed4f80cec09e771d4bb805d318734d0050eb1e42",
     "tests/review/numeric-regression.spec.cjs": "cd1d855d8610ef955788be1123a2cd28ce863f85c76f3ea3ac15c6775714cf5b",
-    "tests/review/parameters.cjs": "0a95764e25778f9d9259b310864b2b3993d57cf19ee9beb764f7bdcd57a9813a",
+    "tests/review/parameters.cjs": "6a82afffaff1e24f1fdb06863a1f956d026eddb9205ae5ce58da47a1b781967a",
     "tests/review/persistent-workspace.spec.cjs": "178b660b42716d56f959082767b4f39a7af6b13d5a53e0c2314d9a7c045a961e",
     "tests/review/photo.spec.cjs": "b441f0c50672c1b4938a536ca32eb58263642ed82b6696676cb022afeaae4e34",
     "tests/review/platform.spec.cjs": "148bb612b2e5ff42292605e764c9d4194a1120d5fcfca91ccbe34639a9b9c6fe",
@@ -36,11 +37,11 @@
     "tests/review/review-options.json": "533a58bb0b6dda226f286605353c75ff959ec6ef73425323839f139c707a2be0",
     "tests/review/tariff-return.spec.cjs": "d547fd78730f1b60f65a47ac139090d33604115b495ac4d123ee51675b932952",
     "tests/review/three-image-models.spec.cjs": "2a5d7ed9b765f015335525a48f226124309cb544a632d497bae29e0a6f616f49",
-    "tests/review/unified-menu.spec.cjs": "37f630410dfda1e73cbae89f318b96b28cfff319e768ec3cd0ec0d39a19ab20f",
+    "tests/review/unified-menu.spec.cjs": "47d1826dac06f986b96a9d6db1ba6116f7f150166912674ccf8864eb527f9e29",
     "tests/review/video-music-fix.spec.cjs": "90ccbd9cf3ee37b372d2a61e7709e4758dd1f7c6a5230924c1c28ae8935b1d25",
     "tests/review/voice-song-descriptions.spec.cjs": "163a8f781c31af68d0536bf55d1da8b6770432ab339d95759bba5de31e72546f",
     "tests/review/workspace-update.spec.cjs": "5fb88d8b4f631c8cd77ba423d06cc52fd2c5d60228612f83353e4567a7c65503",
     "tests/site-contract.test.cjs": "23c1f8288e13d6164b6786059ffdc88d979286b7cf307cb0da030d385b8a4b4f"
   },
-  "suiteSha256": "d0a8b9059cf1e0fa28dbff0e3fbee994479c2a6533f492708bee5be6ff11402d"
+  "suiteSha256": "4a602075499c37142a417119bcf3778d23b94e0f2cad424008c84bbf63600574"
 }
