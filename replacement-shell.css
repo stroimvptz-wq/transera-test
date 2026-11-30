@@ -25,3 +25,5 @@ body.replacement-shell .champagne-topbar{display:none!important}
 /* A single playback control and concise composer help. */
 .replacement-shell .ai-chat-composer [data-ai-listen-draft],.replacement-shell .ai-chat-composer .chat-attachment-help{display:none!important}
 @media(max-width:900px){.replacement-shell,.replacement-shell #content,.replacement-shell .main{background-attachment:scroll!important;scroll-behavior:auto!important;overflow-anchor:none}.replacement-shell .ai-chat-layout,.replacement-shell .ai-chat-main{border:0!important;background:transparent!important;box-shadow:none!important}.replacement-shell .ai-chat-composer{flex-shrink:0}.replacement-shell .business-model-dialog{overscroll-behavior:contain}.replacement-shell:has(dialog[open]) .app>.main{overflow:hidden!important}}
+
+.replacement-job-status{align-self:flex-end;flex:none;color:var(--gold);font-weight:600;margin:8px 0;max-width:100%}.replacement-job-status[hidden]{display:none}.replacement-job-status button{font-size:14px;min-height:42px}

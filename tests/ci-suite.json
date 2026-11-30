@@ -30,7 +30,7 @@
     "tests/review/parameters.cjs": "0a95764e25778f9d9259b310864b2b3993d57cf19ee9beb764f7bdcd57a9813a",
     "tests/review/persistent-workspace.spec.cjs": "178b660b42716d56f959082767b4f39a7af6b13d5a53e0c2314d9a7c045a961e",
     "tests/review/photo.spec.cjs": "b441f0c50672c1b4938a536ca32eb58263642ed82b6696676cb022afeaae4e34",
-    "tests/review/platform.spec.cjs": "890d14e81b9306c7280fc595f540e45e4ca08463551e5c02beb9415ae616cafe",
+    "tests/review/platform.spec.cjs": "148bb612b2e5ff42292605e764c9d4194a1120d5fcfca91ccbe34639a9b9c6fe",
     "tests/review/policy-pricing.spec.cjs": "9826bbe04e7d64e5a7bd6ee9b93d550acad0edf91d45b3395042029d1673b4f9",
     "tests/review/restored-audio.spec.cjs": "df985516c8204f90746a44c050f6af2158606560e23d3cf00f7137aab6da3106",
     "tests/review/review-options.json": "533a58bb0b6dda226f286605353c75ff959ec6ef73425323839f139c707a2be0",
@@ -42,5 +42,5 @@
     "tests/review/workspace-update.spec.cjs": "5fb88d8b4f631c8cd77ba423d06cc52fd2c5d60228612f83353e4567a7c65503",
     "tests/site-contract.test.cjs": "23c1f8288e13d6164b6786059ffdc88d979286b7cf307cb0da030d385b8a4b4f"
   },
-  "suiteSha256": "8f019f6229d0f6c9dff3f4d53cd3219c9919938b23df0d27bc445f4a18e222a4"
+  "suiteSha256": "81194d15c7c0f721e784d0556e231f280b0990f12965af35ea9164e02a6418fe"
 }
