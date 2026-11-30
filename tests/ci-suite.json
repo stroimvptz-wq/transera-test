@@ -38,9 +38,9 @@
     "tests/review/three-image-models.spec.cjs": "2a5d7ed9b765f015335525a48f226124309cb544a632d497bae29e0a6f616f49",
     "tests/review/unified-menu.spec.cjs": "37f630410dfda1e73cbae89f318b96b28cfff319e768ec3cd0ec0d39a19ab20f",
     "tests/review/video-music-fix.spec.cjs": "90ccbd9cf3ee37b372d2a61e7709e4758dd1f7c6a5230924c1c28ae8935b1d25",
-    "tests/review/voice-song-descriptions.spec.cjs": "fa2e3418d7c66f86d1fbe4e2a15554e16d5881ca4078e82af33d2021f6b5845f",
+    "tests/review/voice-song-descriptions.spec.cjs": "163a8f781c31af68d0536bf55d1da8b6770432ab339d95759bba5de31e72546f",
     "tests/review/workspace-update.spec.cjs": "5fb88d8b4f631c8cd77ba423d06cc52fd2c5d60228612f83353e4567a7c65503",
     "tests/site-contract.test.cjs": "23c1f8288e13d6164b6786059ffdc88d979286b7cf307cb0da030d385b8a4b4f"
   },
-  "suiteSha256": "81194d15c7c0f721e784d0556e231f280b0990f12965af35ea9164e02a6418fe"
+  "suiteSha256": "d0a8b9059cf1e0fa28dbff0e3fbee994479c2a6533f492708bee5be6ff11402d"
 }
