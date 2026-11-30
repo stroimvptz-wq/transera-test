@@ -22,7 +22,7 @@
 @keyframes chat-wave{to{height:18px;opacity:.55}}
 @keyframes chat-dot{50%{opacity:.3;transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.chat-activity-orbit,.chat-activity-wave i{animation:none!important}}
-[data-media-form]{border:1px solid transparent;border-radius:16px;padding:12px}
+[data-media-form]{border:1px solid transparent;border-radius:16px;padding:0px}
 [data-media-form][data-activity=writing]{border-color:var(--gold,#b69a68);box-shadow:0 0 0 2px #d6b67b12}
 [data-media-form][data-activity=listening]{border-color:var(--gold,#d6b67b);box-shadow:0 0 0 3px #d6b67b20}
 [data-media-mic][aria-pressed=true]{color:var(--gold,#d6b67b);box-shadow:0 0 0 3px #d6b67b30}

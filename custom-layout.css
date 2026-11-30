@@ -1,0 +1,283 @@
+#ai-task-form [data-chat-attachments] > label::before {
+    content: "📎";
+    font-size: 24px;
+}
+
+#ai-task-form [data-chat-attachments] > label {
+    font-size: 0 !important;
+}
+
+#ai-task-form [data-choose-chat] > span:not(.model-brand) {
+    display: none !important;
+}
+
+#ai-task-form #chat-choose-voice {
+    font-size: 0 !important;
+}
+
+#ai-task-form #chat-choose-voice::before {}
+
+#ai-task-form #chat-choose-voice::before {
+    content: "Выбор голоса";
+    font-size: 14px;
+}
+
+#ai-task-form .ai-chat-send {
+    width: 110px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 4px 8px !important;
+    justify-self: end;
+}
+
+#ai-task-form [data-ai-mic] {
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    font-size: 22px !important;
+}
+
+svg {}
+
+#ai-task-form #chat-speaker {
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    anchor-name: --speaker;
+}
+
+#ai-task-form {
+    padding: 10px !important;
+    gap: 6px !important;
+    width: 90% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    grid-template-columns: minmax(0, 1fr) 32px 110px !important;
+}
+
+section.ai-chat-main {}
+
+#content .ai-page, #content .ai-chat-layout {
+    min-height: 0 !important;
+}
+
+body[data-replacement-tool="chat"] .legal-footer {
+    margin: 0 !important;
+    flex-shrink: 0;
+    margin-top: auto !important;
+}
+
+.ai-chat-main > .replacement-result-open {
+    position: absolute !important;
+    top: -25x !important;
+    /* right: 10px !important; */
+    right: calc(anchor(--speaker left) + 6px) !important;
+    translate: 0 -50% !important;
+    top: anchor(--speaker center) !important;
+}
+
+button.btn.ai-chat-send {}
+
+button.btn.ai-chat-send {}
+
+body[data-replacement-tool="chat"] .app > .main {
+    height: 100dvh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box;
+    min-height: 0 !important;
+}
+
+body[data-replacement-tool="chat"] .ai-chat-main {
+    /* height: auto !important; */
+    /* min-height: 0 !important; */
+    /* flex: 1 1 0%; */
+}
+
+body[data-replacement-tool="chat"] #content,
+body[data-replacement-tool="chat"] .ai-page,
+body[data-replacement-tool="chat"] .ai-chat-layout,
+body[data-replacement-tool="chat"] .ai-chat-main {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0% !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+bnhtml[data-theme] body.replacement-shell .app > aside.sidebar > nav[data-shell-navigation] {
+    display: grid !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    grid-auto-rows: minmax(0, 1fr);
+    align-items: stretch;
+}
+
+nav {}
+
+nav {}
+
+html[data-theme] body.replacement-shell .app > aside.sidebar > nav[data-shell-navigation] {
+    display: grid !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    grid-auto-rows: minmax(0, 1fr) !important;
+    gap: 0 !important;
+}
+
+html[data-theme] body.replacement-shell .sidebar [data-shell-navigation] > * {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-block: 0 !important;
+    margin-block: 0 !important;
+    align-self: stretch !important;
+}
+
+body.replacement-shell .main:has(.replacement-tool-workspace) {
+    height: var(--replacement-height, 100dvh) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    box-sizing: border-box;
+}
+
+body.replacement-shell .main:has(.replacement-tool-workspace) > #content {
+    flex: 1 1 0% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    overflow: auto;
+}
+
+.replacement-tool-workspace form[data-media-form] textarea {
+    height: 18dvh !important;
+    min-height: 0 !important;
+    box-sizing: border-box;
+}
+
+.replacement-tool-workspace > .card {
+    padding: clamp(4px, 1vmin, 8px) !important;
+}
+
+.replacement-shell .ai-page > .ai-tool-title {
+    order: -1 !important;
+    font-size: 18px !important;
+    margin: 0 !important;
+    align-self: flex-start !important;
+}
+
+.replacement-tool-workspace [data-choose-media-model] {
+    font-size: 0 !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    gap: 0 !important;
+    order: 0 !important;
+    align-self: flex-end !important;
+    margin-right: auto !important;
+    margin-bottom: 0 !important;
+}
+
+.replacement-tool-workspace label:has(+ [data-choose-media-model]) {
+    display: none !important;
+}
+
+.replacement-tool-workspace form[data-media-form] > :is(button[type="submit"], button[data-media-new]) {
+    width: fit-content !important;
+    min-width: 0 !important;
+    padding: 6px 10px !important;
+    justify-self: end !important;
+    white-space: nowrap;
+}
+
+form[data-media-form] > .replacement-parameter[aria-controls="business-parameter-image-task"][title="Что создаём · По описанию"] {
+    font-size: 0 !important;
+    width: 9rem !important;
+    min-width: 0 !important;
+    padding: 6px 10px !important;
+}
+
+form[data-media-form] > .replacement-parameter[aria-controls="business-parameter-image-task"][title="Что создаём · По описанию"]::before {
+    content: "По описанию";
+    font-size: 14px;
+}
+
+.replacement-tool-workspace form[data-media-form][data-media-view-key="image"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    align-items: flex-end !important;
+    gap: 0.5rem !important;
+}
+
+form[data-media-form][data-media-view-key="image"] > .media-prompt-label {
+    order: -1 !important;
+    flex: 0 0 100% !important;
+    min-width: 0 !important;
+}
+
+.ai-page:has(.replacement-tool-workspace) > .ai-error {
+    order: 100 !important;
+    margin: 0 !important;
+    padding: 0.5rem !important;
+    font-size: 12px !important;
+    width: fit-content !important;
+    align-self: flex-start !important;
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    position: fixed !important;
+    top: anchor(--legal-info center) !important;
+    left: calc(anchor(--legal-info right) + 0.75rem) !important;
+    translate: 0 -50% !important;
+}
+
+body.replacement-shell .legal-footer {
+    anchor-name: --legal-info;
+    width: fit-content !important;
+}
+
+.replacement-gallery .replacement-gallery-card img {
+    max-height: 20dvh !important;
+    min-height: 0 !important;
+    object-fit: cover !important;
+}
+
+.ai-page:has(.replacement-tool-workspace) {
+    gap: 0.5rem !important;
+    min-height: 0 !important;
+}
+
+.ai-page:has(.replacement-tool-workspace) > .replacement-gallery {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+    width: 94% !important;
+    align-self: center !important;
+    grid-template-columns: repeat(3, minmax(0, 30%)) !important;
+    justify-content: space-between !important;
+}
+
+body.replacement-shell .main:has(.replacement-tool-workspace) > #content,
+.ai-page:has(.replacement-tool-workspace) {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0% !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+.replacement-tool-workspace,
+.replacement-tool-workspace > .card {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+}
