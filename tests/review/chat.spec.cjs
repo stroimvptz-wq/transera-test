@@ -27,3 +27,11 @@ test('mobile chat shows sent messages, has one speaker and labeled menu theme, a
  await page.locator('[name=ai-prompt]').fill('Ещё один вопрос');await clickControl(page,page.locator('.ai-chat-send'));await expect(page.locator('.ai-message-user').last()).toContainText('Ещё один вопрос');await expect(page.locator('.ai-message-assistant').last()).toBeVisible();
  await expect(page.locator('[data-native-chats-dialog]')).toBeHidden();
 });
+
+test('chat submits once when account preflight redraws the composer',async({page})=>{
+ const {state}=await setup(page);let release;const gate=new Promise(resolve=>release=resolve);let entered;const waiting=new Promise(resolve=>entered=resolve);
+ await page.route('**/*route=%2Femail%2Fstatus',async route=>{entered();await gate;await route.fulfill({json:{ok:true,verified:true}});});
+ await fillField(page,page.locator('[name=ai-prompt]'),'Сообщение во время обновления');await clickControl(page,page.locator('.ai-chat-send'));await waiting;
+ await page.evaluate(()=>render());await expect(page.locator('[name=ai-prompt]')).toHaveValue('Сообщение во время обновления');release();
+ await expect(page.locator('.ai-chat-main>.ai-chat-messages .ai-message-assistant')).toBeVisible();expect(state.calls.filter(x=>x.route==='/generate')).toHaveLength(1);expect(state.calls.find(x=>x.route==='/generate').b.prompt).toContain('Сообщение во время обновления');await expect(page.locator('[data-native-chats-dialog]')).toBeHidden();
+});
