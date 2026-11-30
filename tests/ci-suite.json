@@ -12,10 +12,10 @@
     "tests/review/autosave-home.spec.cjs": "d1ec14440b38360792a7d5587cc6472d8507b52cbf6f2bf248990360c8e0954a",
     "tests/review/chat-model-isolation.spec.cjs": "a44e6e922d9f0ef4f6fd00a76a28c831d9812b854a0e8a976d53aa9f2f48fc3a",
     "tests/review/chat-photo-input.spec.cjs": "6521ea2a7d1b9c20a8b654581de61683a0b3f512410b316467982445537cf211",
-    "tests/review/chat.spec.cjs": "b90352a5eb597c14df8866033ca7cf44717e42243484a22e4ddc73eb8f82b30e",
+    "tests/review/chat.spec.cjs": "cb97a7fa3748c50cc27a5edf54a660aa611342ec6376d41cc6e3ef2a83884786",
     "tests/review/completion.spec.cjs": "57a17f75a1562061504efd9c0affeda37b664f7089edc4d4a1c023120d2df0e9",
     "tests/review/document-preview.spec.cjs": "005715fda5d64a18670ff3f2a43c6519cf10877091a4ed03d5b2954001e8bf37",
-    "tests/review/editor-compatible.spec.cjs": "2cede01d5424a497d359a54134fab9bd6f911eb23948240ea137651f16946b82",
+    "tests/review/editor-compatible.spec.cjs": "7f4f0e10722098dfb40cd3f497eb84dd9adfe2daa00836a4af7f6f815a69a065",
     "tests/review/features.spec.cjs": "85d59d150e421c979586078503a1125ab1ea212273361c767d46723b3e2242aa",
     "tests/review/final-delivery.spec.cjs": "36b7b1d8562118cf6191acfa6c5f184e7439c9973dac5e9fa37a5f16af2b3bd5",
     "tests/review/final-options.json": "fdcf511a5300dc89138d54178915913aeaba24a48eb3a076a51a72e06a54958f",
@@ -42,5 +42,5 @@
     "tests/review/workspace-update.spec.cjs": "5fb88d8b4f631c8cd77ba423d06cc52fd2c5d60228612f83353e4567a7c65503",
     "tests/site-contract.test.cjs": "23c1f8288e13d6164b6786059ffdc88d979286b7cf307cb0da030d385b8a4b4f"
   },
-  "suiteSha256": "92795c3ced5c41c5248ead51d1623195efb8cfd131b89ed6659913b54cef6e1c"
+  "suiteSha256": "deefa5403e7d22921c6f179cbbf397918b4c4b113e2687f4bd9ffc161cec3713"
 }

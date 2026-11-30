@@ -20,7 +20,7 @@ test.describe('mobile dictation',()=>{test.use({hasTouch:true,isMobile:true,view
 test('mobile chat shows sent messages, has one speaker and labeled menu theme, and keeps scroll height stable',async({page})=>{
  await page.setViewportSize({width:390,height:844});await setup(page);await send(page);
  await expect(page.locator('#chat-speaker')).toBeVisible();await expect(page.locator('[data-ai-listen-draft]')).toBeHidden();
- await page.locator('[data-shell-menu]').click();await expect(page.locator('.replacement-side-bottom [data-theme-toggle]')).toContainText('тема');await page.locator('[data-shell-menu]').click();
+ await page.locator('[data-shell-menu]').click();await expect(page.locator('.replacement-side-bottom [data-theme-toggle]')).toContainText('тема');await page.keyboard.press('Escape');
  const before=await page.evaluate(()=>document.documentElement.style.getPropertyValue('--replacement-height'));
  await page.evaluate(()=>{window.visualViewport?.dispatchEvent(new Event('scroll'));window.dispatchEvent(new Event('scroll'));});
  expect(await page.evaluate(()=>document.documentElement.style.getPropertyValue('--replacement-height'))).toBe(before);
