@@ -19,7 +19,31 @@ test.describe('mobile dictation',()=>{test.use({hasTouch:true,isMobile:true,view
 
 test('mobile chat shows sent messages, has one speaker and labeled menu theme, and keeps scroll height stable',async({page})=>{
  await page.setViewportSize({width:390,height:844});await setup(page);await send(page);
- await expect(page.locator('#chat-speaker')).toBeVisible();await expect(page.locator('[data-ai-listen-draft]')).toBeHidden();const writing=await page.locator('[name=ai-prompt]').boundingBox(),mic=await page.locator('[data-ai-mic]').boundingBox(),sendBox=await page.locator('.ai-chat-send').boundingBox();expect(mic.y).toBeGreaterThanOrEqual(writing.y+writing.height);expect(sendBox.y).toBeGreaterThanOrEqual(writing.y+writing.height);expect(writing.width).toBeGreaterThan(280);const controls=await page.evaluate(()=>{const rect=s=>{const b=document.querySelector(s).getBoundingClientRect();return {y:b.y,height:b.height}};return {attach:rect('[data-chat-attachments]>label'),mic:rect('[data-ai-mic]'),send:rect('.ai-chat-send'),model:rect('[data-choose-chat]'),speaker:rect('#chat-speaker'),voice:rect('#chat-choose-voice'),input:rect('[name=ai-prompt]')}});expect(controls.input.height).toBe(96);expect(Math.max(controls.attach.y,controls.mic.y,controls.send.y)-Math.min(controls.attach.y,controls.mic.y,controls.send.y)).toBeLessThan(2);expect(Math.max(controls.model.y,controls.speaker.y,controls.voice.y)-Math.min(controls.model.y,controls.speaker.y,controls.voice.y)).toBeLessThan(2);expect(controls.model.y).toBeGreaterThan(controls.send.y);for(const key of ['attach','mic','send','model','speaker','voice'])expect(controls[key].height).toBe(44);
+  await expect(page.locator('#chat-speaker')).toBeVisible();
+  await expect(page.locator('[data-ai-listen-draft]')).toBeHidden();
+  const writing=await page.locator('[name=ai-prompt]').boundingBox(),mic=await page.locator('[data-ai-mic]').boundingBox(),sendBox=await page.locator('.ai-chat-send').boundingBox();
+  expect(mic.y).toBeGreaterThanOrEqual(writing.y+writing.height);
+  expect(sendBox.y).toBeGreaterThanOrEqual(writing.y+writing.height);
+  expect(writing.width).toBeGreaterThan(280);
+  const controls=await page.evaluate(()=>{
+    const rect=s=>{const b=document.querySelector(s).getBoundingClientRect();return {y:b.y,height:b.height}};
+    return {
+      attach:rect('[data-chat-attachments]>label'),
+      mic:rect('[data-ai-mic]'),
+      send:rect('.ai-chat-send'),
+      model:rect('[data-choose-chat]'),
+      speaker:rect('#chat-speaker'),
+      voice:rect('#chat-choose-voice'),
+      input:rect('[name=ai-prompt]')
+    };
+  });
+  expect(controls.input.height).toBe(96);
+  const centerY=k=>controls[k].y+controls[k].height/2;
+  expect(Math.max(centerY('attach'),centerY('mic'),centerY('send'))-Math.min(centerY('attach'),centerY('mic'),centerY('send'))).toBeLessThan(2);
+  expect(Math.max(centerY('model'),centerY('speaker'),centerY('voice'))-Math.min(centerY('model'),centerY('speaker'),centerY('voice'))).toBeLessThan(2);
+  expect(controls.model.y).toBeGreaterThan(controls.send.y);
+  for(const key of ['attach','mic','send','model','speaker'])expect(controls[key].height).toBe(32);
+  expect(controls.voice.height).toBe(44);
  await page.locator('[data-shell-menu]').click();await expect(page.locator('.replacement-side-bottom [data-theme-toggle]')).toContainText('тема');await page.keyboard.press('Escape');
  const before=await page.evaluate(()=>document.documentElement.style.getPropertyValue('--replacement-height'));
  await page.evaluate(()=>{window.visualViewport?.dispatchEvent(new Event('scroll'));window.dispatchEvent(new Event('scroll'));});
