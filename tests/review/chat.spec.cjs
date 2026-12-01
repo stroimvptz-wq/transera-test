@@ -59,3 +59,17 @@ test('chat submits once when account preflight redraws the composer',async({page
  await page.evaluate(()=>render());await expect(page.locator('[name=ai-prompt]')).toHaveValue('Сообщение во время обновления');release();
  await expect(page.locator('.ai-chat-main>.ai-chat-messages .ai-message-assistant')).toBeVisible();expect(state.calls.filter(x=>x.route==='/generate')).toHaveLength(1);expect(state.calls.find(x=>x.route==='/generate').b.prompt).toContain('Сообщение во время обновления');await expect(page.locator('[data-native-chats-dialog]')).toBeHidden();
 });
+
+test('chat recovers a disconnected response without repeating generation and continues the full conversation',async({page})=>{
+ const {state}=await setup(page);await send(page);let pending,generated=0;
+ await page.route('**/*route=%2Fgenerate',async r=>{const b=r.request().postDataJSON();state.calls.push({route:'/generate',b});generated++;if(generated===1){pending=b;return r.abort('failed');}return r.fulfill({json:{ok:true,request:{id:b.id,mode:'chat',status:'complete',result:{kind:'text',text:'Следующий ответ'}}}});});
+ await page.route('**/*route=%2Frequest&*',r=>r.fulfill({json:{ok:true,request:{id:pending.id,mode:'chat',status:'complete',result:{kind:'text',text:'Восстановленный ответ'}}}}));
+ await fillField(page,page.locator('[name=ai-prompt]'),'Второй вопрос');await clickControl(page,page.locator('.ai-chat-send'));
+ await expect(page.locator('.ai-message-assistant').last()).toContainText('Восстановленный ответ');
+ await expect(page.locator('.ai-message-assistant')).toHaveCount(2);expect(generated).toBe(1);
+ await fillField(page,page.locator('[name=ai-prompt]'),'Третий вопрос');await clickControl(page,page.locator('.ai-chat-send'));
+ await expect(page.locator('.ai-message-assistant').last()).toContainText('Следующий ответ');expect(generated).toBe(2);
+ expect(state.calls.filter(x=>x.route==='/generate').at(-1).b.history.map(x=>x.text)).toContain('Восстановленный ответ');
+ await page.locator('.replacement-result-open').filter({hasText:'Ваши чаты'}).click();
+ const row=page.locator('[data-auto-chat]').first();await expect(row).toBeVisible();expect((await row.boundingBox()).width).toBeGreaterThan(150);
+});

@@ -13,7 +13,7 @@
     "tests/review/autosave-home.spec.cjs": "d1ec14440b38360792a7d5587cc6472d8507b52cbf6f2bf248990360c8e0954a",
     "tests/review/chat-model-isolation.spec.cjs": "a44e6e922d9f0ef4f6fd00a76a28c831d9812b854a0e8a976d53aa9f2f48fc3a",
     "tests/review/chat-photo-input.spec.cjs": "6521ea2a7d1b9c20a8b654581de61683a0b3f512410b316467982445537cf211",
-    "tests/review/chat.spec.cjs": "ca2f23c57cdeabed25b4d8a334e8d6a85bd15e2c7e30f2717c70fbb764e5dd7a",
+    "tests/review/chat.spec.cjs": "06e07335e2f8dd049d064b8fc0fd2a5a8acc8262fc6f05b2ab52d7208c20f16d",
     "tests/review/completion.spec.cjs": "57a17f75a1562061504efd9c0affeda37b664f7089edc4d4a1c023120d2df0e9",
     "tests/review/dialog-done.spec.cjs": "815cb42141322119b0c2d64c8b33ceb9cf8fb0c19e0435a2c5e25334f41316d7",
     "tests/review/document-preview.spec.cjs": "005715fda5d64a18670ff3f2a43c6519cf10877091a4ed03d5b2954001e8bf37",
@@ -45,5 +45,5 @@
     "tests/review/workspace-update.spec.cjs": "5fb88d8b4f631c8cd77ba423d06cc52fd2c5d60228612f83353e4567a7c65503",
     "tests/site-contract.test.cjs": "23c1f8288e13d6164b6786059ffdc88d979286b7cf307cb0da030d385b8a4b4f"
   },
-  "suiteSha256": "09d6ced933feca516081a798470fc510094aaf05c452f9dbc628d6c5644cdb59"
+  "suiteSha256": "29f8021889da063d04af6da5912f1b287a68261c1836fa431816188e537c6926"
 }
