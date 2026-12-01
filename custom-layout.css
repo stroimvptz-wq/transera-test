@@ -315,4 +315,156 @@ body[data-replacement-tool="song"] form > p.ai-error {
 body[data-replacement-tool="song"] form > p.muted:has(+ p[role="status"]),
 body[data-replacement-tool="song"] form > p.muted + p[role="status"] {
   display: none !important;
+}[data-music-form] > label:has(+ button[data-music-model]),
+[data-music-form] > button[data-music-model] + p.muted {
+    display: none !important;
 }
+
+[data-music-form] > button[data-music-model],
+[data-music-form] > label.music-mode-choice {
+    order: -1 !important;
+    flex: 1 1 30% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    align-self: stretch !important;
+    padding: 6px !important;
+    gap: 4px !important;
+    font-size: clamp(10px, 2.5vw, 13px) !important;
+    min-height: 44px !important;
+    height: auto !important;
+    overflow-wrap: anywhere;
+    flex: 0 1 auto !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
+
+[data-music-form] > button.replacement-parameter {
+    flex: 0 1 auto !important;
+    width: fit-content !important;
+    max-width: 30% !important;
+    min-width: 0 !important;
+    padding: 6px !important;
+    font-size: clamp(10px, 2.5vw, 13px) !important;
+    min-height: 44px !important;
+    flex: 0 1 30% !important;
+}
+
+[data-music-form] > button.replacement-parameter + p.muted {
+    display: none !important;
+}
+
+body[data-replacement-tool="song"] .ai-page:has(form[data-music-form] > p.ai-error:not([hidden]):not(:empty)) > .replacement-job-status[data-state="failed"] {
+    display: none !important;
+}
+
+.ai-page > button.replacement-result-open {
+    anchor-name: --result-history;
+}
+
+.ai-page > .replacement-job-status[data-state="complete"] {
+    /* position: absolute !important; */
+    /* top: anchor(--result-history center) !important; */
+    /* right: calc(anchor(--result-history left) + 6px) !important; */
+    /* left: auto !important; */
+    /* translate: 0 -50% !important; */
+    margin: 0 !important;
+    width: max-content !important;
+}
+
+[data-audio-form] > label:has(+ button[data-choose-audio-model]),
+[data-audio-form] > p[data-audio-voice-description],
+[data-audio-form] > p[data-audio-voice-description] + p.muted {
+    display: none !important;
+}
+
+[data-audio-form] > button[data-choose-audio-model],
+[data-audio-form] > button.replacement-parameter,
+[data-audio-form] > button[type="submit"] {
+    flex: 0 1 auto !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    align-self: center !important;
+    margin: 0 !important;
+    min-height: 44px !important;
+    padding: 6px 10px !important;
+    font-size: clamp(10px, 2.5vw, 13px) !important;
+}
+
+body[data-replacement-tool="video"] .ai-page > .replacement-job-status[data-state="complete"] {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    bottom: auto !important;
+    translate: none !important;
+    margin: 0 !important;
+    width: max-content !important;
+    anchor-name: --video-ready;
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    bottom: auto !important;
+    translate: none !important;
+    margin: 0 !important;
+    width: max-content !important;
+    anchor-name: --video-ready;
+}
+
+body[data-replacement-tool="video"] .ai-page:has(> .replacement-job-status[data-state="complete"]:not([hidden])) > button.replacement-result-open {
+    top: 0 !important;
+    right: calc(anchor(--video-ready left) + 0.4rem) !important;
+    width: max-content !important;
+}
+
+body[data-replacement-tool="video"] .video-editing {
+    margin: 0 !important;
+    padding: 8px !important;
+    align-self: center !important;
+}
+
+body[data-replacement-tool="animate"] .ai-page > .replacement-job-status[data-state="complete"] {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    bottom: auto !important;
+    translate: none !important;
+    margin: 0 !important;
+    width: max-content !important;
+    anchor-name: --animate-ready;
+}
+
+body[data-replacement-tool="animate"] .ai-page:has(> .replacement-job-status[data-state="complete"]:not([hidden])) > button.replacement-result-open {
+    top: 0 !important;
+    right: calc(anchor(--animate-ready left) + 0.4rem) !important;
+    width: max-content !important;
+}
+
+body[data-replacement-tool="animate"] .video-editing {
+    margin: 0 !important;
+    padding: 8px !important;
+    align-self: center !important;
+}
+
+body[data-replacement-tool="animate"] .media-prompt-label textarea {
+    height: 14dvh !important;
+    min-height: 0 !important;
+}
+
+body[data-replacement-tool="animate"] form[data-media-form] > :is([data-choose-media-model], [data-media-new]) {
+    order: 0 !important;
+    margin: 0 !important;
+    align-self: center !important;
+}
+
+body[data-replacement-tool="animate"] form[data-media-form] > :is([data-native-media-fields], button[type="submit"]) {
+    order: 1 !important;
+}
+
+body[data-replacement-tool="animate"] form[data-media-form] > :is([data-native-media-fields], button[type="submit"]) {}
+
+body[data-replacement-tool="animate"] form[data-media-form] > :is([data-native-media-fields], button[type="submit"]) {}
