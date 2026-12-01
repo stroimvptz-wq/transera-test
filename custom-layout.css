@@ -298,4 +298,21 @@ body.replacement-shell .main:has(.replacement-tool-workspace) > #content,
     box-sizing: border-box !important;
     margin-top: auto !important;
     flex: 0 0 auto !important;
+}.ai-page:has(.replacement-tool-workspace) > .replacement-gallery {
+  min-height: clamp(6rem, 20dvh, 12rem) !important;
+}
+
+body[data-replacement-tool="song"] form > p.ai-error {
+  position: fixed !important;
+  top: anchor(--legal-info center) !important;
+  left: calc(anchor(--legal-info right) + 1rem) !important;
+  translate: 0 -50% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  margin: 0 !important;
+}
+
+body[data-replacement-tool="song"] form > p.muted:has(+ p[role="status"]),
+body[data-replacement-tool="song"] form > p.muted + p[role="status"] {
+  display: none !important;
 }
