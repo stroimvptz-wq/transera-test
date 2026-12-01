@@ -73,3 +73,19 @@ test('chat recovers a disconnected response without repeating generation and con
  await page.locator('.replacement-result-open').filter({hasText:'Ваши чаты'}).click();
  const row=page.locator('[data-auto-chat]').first();await expect(row).toBeVisible();expect((await row.boundingBox()).width).toBeGreaterThan(150);
 });
+
+for(const width of [1920,390])test(`chat keeps the last reply in view through immediate redraws at ${width}px without moving the composer`,async({page})=>{
+ await page.setViewportSize({width,height:824});await setup(page);
+ for(const theme of ['light','dark']){
+  await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
+  const composer=await page.locator('#ai-task-form').boundingBox();
+  await page.evaluate(()=>{BIZNES_AI_CHAT_BRIDGE.restore({conversation:crypto.randomUUID(),history:[{role:'user',text:'привет'},{role:'assistant',text:'Привет! Чем могу помочь?'},{role:'user',text:'что умеешь?'},{role:'assistant',text:'Я умею:\n\n'+'Помогаю с вопросами, документами и задачами.\n\n'.repeat(30)}]});render();render();});
+  const transcript=page.locator('.ai-chat-main>.ai-chat-messages');
+  await expect.poll(()=>transcript.evaluate(el=>Math.abs(el.scrollHeight-el.clientHeight-el.scrollTop))).toBeLessThanOrEqual(1);
+  await expect(page.locator('#ai-task-form')).toHaveCount(1);
+  const after=await page.locator('#ai-task-form').boundingBox();for(const key of ['x','y','width','height'])expect(Math.abs(after[key]-composer[key])).toBeLessThan(1);
+  expect(await page.locator('.ai-message-assistant').last().evaluate(el=>el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(after.y);
+  await transcript.evaluate(el=>{el.scrollTop=0;});await page.evaluate(()=>render());
+  await expect.poll(()=>transcript.evaluate(el=>el.scrollTop)).toBe(0);
+ }
+});
