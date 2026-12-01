@@ -32,11 +32,11 @@
     "tests/review/parameters.cjs": "6a82afffaff1e24f1fdb06863a1f956d026eddb9205ae5ce58da47a1b781967a",
     "tests/review/persistent-workspace.spec.cjs": "178b660b42716d56f959082767b4f39a7af6b13d5a53e0c2314d9a7c045a961e",
     "tests/review/photo.spec.cjs": "b441f0c50672c1b4938a536ca32eb58263642ed82b6696676cb022afeaae4e34",
-    "tests/review/platform.spec.cjs": "276cbb591ae7d371d4961cfb1ed10ac704219ff2a04249f9ffb2a86bd7a0c9fc",
+    "tests/review/platform.spec.cjs": "a036f92c358087f5310d9fcf7bb16013529b6a030aeb7cc2301a56217b220b6f",
     "tests/review/policy-pricing.spec.cjs": "9826bbe04e7d64e5a7bd6ee9b93d550acad0edf91d45b3395042029d1673b4f9",
     "tests/review/restored-audio.spec.cjs": "df985516c8204f90746a44c050f6af2158606560e23d3cf00f7137aab6da3106",
     "tests/review/review-options.json": "533a58bb0b6dda226f286605353c75ff959ec6ef73425323839f139c707a2be0",
-    "tests/review/sound-status.spec.cjs": "ab41e638922be1d47bdca55c16748f0bc4f72b96ff97a1bf07681f9b7254adea",
+    "tests/review/sound-status.spec.cjs": "980054aa9eb966b87c3d942c70471d7d5f10bdf859cad6ac0b8bd99415d9b85a",
     "tests/review/tariff-return.spec.cjs": "d547fd78730f1b60f65a47ac139090d33604115b495ac4d123ee51675b932952",
     "tests/review/three-image-models.spec.cjs": "2a5d7ed9b765f015335525a48f226124309cb544a632d497bae29e0a6f616f49",
     "tests/review/unified-menu.spec.cjs": "cbe87ccf8645d1f84643a4b81ce7b02c0a1827999b5befc80459d0c062775e43",
@@ -45,5 +45,5 @@
     "tests/review/workspace-update.spec.cjs": "5fb88d8b4f631c8cd77ba423d06cc52fd2c5d60228612f83353e4567a7c65503",
     "tests/site-contract.test.cjs": "23c1f8288e13d6164b6786059ffdc88d979286b7cf307cb0da030d385b8a4b4f"
   },
-  "suiteSha256": "ef263c43ce0af03368ca3ccf5f602c5a43c4c1187b01fdc6189bc2869f36cae1"
+  "suiteSha256": "33163029d7f96e9dbbe3d7c7324e8b335e1aa6cc8dd0e7c79569286d915c7297"
 }
