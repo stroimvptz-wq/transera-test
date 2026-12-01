@@ -57,6 +57,7 @@ svg {}
     margin-left: auto !important;
     margin-right: auto !important;
     grid-template-columns: minmax(0, 1fr) 32px 110px !important;
+    anchor-name: --chat-frame;
 }
 
 section.ai-chat-main {}
@@ -78,6 +79,20 @@ body[data-replacement-tool="chat"] .legal-footer {
     right: calc(anchor(--speaker left) + 6px) !important;
     translate: 0 -50% !important;
     top: anchor(--speaker center) !important;
+    left: anchor(--chat-frame left) !important;
+    right: auto !important;
+    top: anchor(--chat-frame top) !important;
+    translate: 0 -100% !important;
+    width: max-content !important;
+    margin: 0 !important;
+    translate: none !important;
+    top: anchor(--chat-frame top) !important;
+    left: anchor(--chat-frame left) !important;
+    translate: 0 -50% !important;
+    top: 0 !important;
+    left: 0 !important;
+    translate: none !important;
+    anchor-name: --chat-history;
 }
 
 button.btn.ai-chat-send {}
@@ -261,6 +276,7 @@ body.replacement-shell .legal-footer {
     align-self: center !important;
     grid-template-columns: repeat(3, minmax(0, 30%)) !important;
     justify-content: space-between !important;
+    flex: 1 1 0% !important;
 }
 
 body.replacement-shell .main:has(.replacement-tool-workspace) > #content,
@@ -280,4 +296,6 @@ body.replacement-shell .main:has(.replacement-tool-workspace) > #content,
     height: auto !important;
     min-height: 0 !important;
     box-sizing: border-box !important;
+    margin-top: auto !important;
+    flex: 0 0 auto !important;
 }

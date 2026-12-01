@@ -5,7 +5,7 @@
 .ai-chat-main [data-ai-voice-status],.ai-chat-main .ai-chat-status{display:none!important}
 
 /* Quiet activity signature, outside the saved conversation. */
-.chat-activity{display:flex;align-items:center;gap:9px;min-height:24px;margin:0 0 10px;color:var(--gold,#dab779)}
+.chat-activity{display:flex;align-items:center;gap:9px;min-height:24px;margin:0 0 10px;color:var(--gold,#dab779);position: fixed !important;top: anchor(--chat-history center) !important;left: calc(anchor(--chat-history right) + 0.5rem) !important;translate: 0 -50% !important;margin: 0 !important;width: max-content !important;}
 .chat-activity[hidden]{display:none!important}
 .chat-activity-label{font-family:Georgia,'Times New Roman',serif;font-size:13px;font-weight:400;letter-spacing:.09em;line-height:1.5}
 .chat-activity-orbit{width:17px;height:17px;box-sizing:border-box;border:1.5px solid currentColor;border-right-color:transparent;border-bottom-color:transparent;border-radius:50%;animation:chat-orbit 1s linear infinite}
