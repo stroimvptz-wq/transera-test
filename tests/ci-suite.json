@@ -36,14 +36,14 @@
     "tests/review/policy-pricing.spec.cjs": "9826bbe04e7d64e5a7bd6ee9b93d550acad0edf91d45b3395042029d1673b4f9",
     "tests/review/restored-audio.spec.cjs": "df985516c8204f90746a44c050f6af2158606560e23d3cf00f7137aab6da3106",
     "tests/review/review-options.json": "533a58bb0b6dda226f286605353c75ff959ec6ef73425323839f139c707a2be0",
-    "tests/review/sound-status.spec.cjs": "885ccdd5ecc272070b7fc00b8d514dc3de3252b07898bfa7a44b967a61627372",
+    "tests/review/sound-status.spec.cjs": "ab41e638922be1d47bdca55c16748f0bc4f72b96ff97a1bf07681f9b7254adea",
     "tests/review/tariff-return.spec.cjs": "d547fd78730f1b60f65a47ac139090d33604115b495ac4d123ee51675b932952",
     "tests/review/three-image-models.spec.cjs": "2a5d7ed9b765f015335525a48f226124309cb544a632d497bae29e0a6f616f49",
     "tests/review/unified-menu.spec.cjs": "cbe87ccf8645d1f84643a4b81ce7b02c0a1827999b5befc80459d0c062775e43",
     "tests/review/video-music-fix.spec.cjs": "90ccbd9cf3ee37b372d2a61e7709e4758dd1f7c6a5230924c1c28ae8935b1d25",
-    "tests/review/voice-song-descriptions.spec.cjs": "163a8f781c31af68d0536bf55d1da8b6770432ab339d95759bba5de31e72546f",
+    "tests/review/voice-song-descriptions.spec.cjs": "f198b363421a21a9bf4032a806d93d77f06248bb680ef8c444da56c6016241e7",
     "tests/review/workspace-update.spec.cjs": "5fb88d8b4f631c8cd77ba423d06cc52fd2c5d60228612f83353e4567a7c65503",
     "tests/site-contract.test.cjs": "23c1f8288e13d6164b6786059ffdc88d979286b7cf307cb0da030d385b8a4b4f"
   },
-  "suiteSha256": "29f8021889da063d04af6da5912f1b287a68261c1836fa431816188e537c6926"
+  "suiteSha256": "87c29472b247fcf309e4cd12fe929f57b0d4ecd3e1e5fc2262ac31a1ca77b1c9"
 }
