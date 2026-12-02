@@ -1,0 +1,14 @@
+/* Approved: activity glow on the existing chat microphone and speaker only. */
+#ai-task-form.ai-chat-composer [data-ai-mic][data-mic-active="true"],
+#ai-task-form.ai-chat-composer #chat-speaker[data-voice-active="true"] {
+  box-shadow: 0 0 0 2px rgba(217,183,122,.18), 0 0 14px rgba(217,183,122,.22);
+  animation: chat-voice-glow 2.6s ease-in-out infinite;
+}
+@keyframes chat-voice-glow {
+  0%,100% { box-shadow: 0 0 0 2px rgba(217,183,122,.14), 0 0 10px rgba(217,183,122,.18); }
+  50% { box-shadow: 0 0 0 2px rgba(217,183,122,.24), 0 0 18px rgba(217,183,122,.30); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ai-task-form.ai-chat-composer [data-ai-mic][data-mic-active="true"],
+  #ai-task-form.ai-chat-composer #chat-speaker[data-voice-active="true"] { animation: none; }
+}

@@ -3,7 +3,7 @@
     ".github/workflows/browser-tests.yml": "488a125542ca3af2eb56075bb70a4dd50f63d1425eb657ce241eb0d081820340",
     ".github/workflows/deploy.yml": "82edf6352f1da86e05bc29b5d6c6f45c53b9d8668f69f9ab64cbeb28bdc75621",
     "playwright.config.cjs": "5eaee8542caabfda97484525b28a267eae482de1c6b4ddfc0916fb6adccea77e",
-    "tests/review/access.spec.cjs": "110db95f6e71e2c334a90d9770df27294cf6841367ca945b03dcf6e6c012104f",
+    "tests/review/access.spec.cjs": "8a2ee123879cd7a98641002f86d27f8646c53a6be566ad4dcb3904b4e31863df",
     "tests/review/ai-payment-return.spec.cjs": "42e6f9c7283ae5dc4306f2136a74aef3e4d739d4428a66198ac2f8c22a94172a",
     "tests/review/animate-tool.spec.cjs": "88debbbacdd514d72c541e97dd1e84c28855eafc805b3f36159482746ee75da5",
     "tests/review/approved-polish.spec.cjs": "19b243c428fc89ca8d76854ca443c83f08a029458735d0012df7196ad019d894",
@@ -11,9 +11,9 @@
     "tests/review/audio-routing.spec.cjs": "e594abece68aa67457046a43df1c56f7c2389622a738d7079522dac10042d4f1",
     "tests/review/audit-fixes.spec.cjs": "3cad1f358be86ed8862747977e35090c79bbbd8530ef9182e133990ed6943437",
     "tests/review/autosave-home.spec.cjs": "d1ec14440b38360792a7d5587cc6472d8507b52cbf6f2bf248990360c8e0954a",
-    "tests/review/chat-model-isolation.spec.cjs": "a44e6e922d9f0ef4f6fd00a76a28c831d9812b854a0e8a976d53aa9f2f48fc3a",
+    "tests/review/chat-model-isolation.spec.cjs": "201b6c2a88786e76f50b4c231eee185555fe44cb0ebb834a7362878f97e437bb",
     "tests/review/chat-photo-input.spec.cjs": "6521ea2a7d1b9c20a8b654581de61683a0b3f512410b316467982445537cf211",
-    "tests/review/chat.spec.cjs": "f1e0451e36db295de9a0fe30f5d0c59168a5a323fb8ac795497397610c55ff21",
+    "tests/review/chat.spec.cjs": "63b49aefbd3379c7035f8cd2fe6e092ed36d967d953760dc87052867c02698e8",
     "tests/review/completion.spec.cjs": "57a17f75a1562061504efd9c0affeda37b664f7089edc4d4a1c023120d2df0e9",
     "tests/review/dialog-done.spec.cjs": "815cb42141322119b0c2d64c8b33ceb9cf8fb0c19e0435a2c5e25334f41316d7",
     "tests/review/document-preview.spec.cjs": "005715fda5d64a18670ff3f2a43c6519cf10877091a4ed03d5b2954001e8bf37",
@@ -45,5 +45,5 @@
     "tests/review/workspace-update.spec.cjs": "5fb88d8b4f631c8cd77ba423d06cc52fd2c5d60228612f83353e4567a7c65503",
     "tests/site-contract.test.cjs": "23c1f8288e13d6164b6786059ffdc88d979286b7cf307cb0da030d385b8a4b4f"
   },
-  "suiteSha256": "33163029d7f96e9dbbe3d7c7324e8b335e1aa6cc8dd0e7c79569286d915c7297"
+  "suiteSha256": "b28f9b5bb4833fdd74a076e2ca55921f37aa697f73e8ef3b83b5bf785c53ec9d"
 }
