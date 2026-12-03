@@ -12,3 +12,10 @@ button[data-editor-done]{font-size:14px;line-height:1.35;min-height:38px;padding
  .studio-view #export-support,.studio-view #export-note{display:none}
  .studio-view .canvas-wrap{min-height:70px!important}
 }
+/* In the empty scene library keep the single import target, without a scroll area. */
+.studio-library:has(#empty:not([hidden])){overflow:hidden!important;display:flex;min-height:0}
+.studio-library:has(#empty:not([hidden]))>.editor{display:flex;flex:1;min-height:0}
+.studio-library:has(#empty:not([hidden])) .panel{display:flex;flex:1;flex-direction:column;min-height:0;overflow:hidden}
+.studio-library:has(#empty:not([hidden])) .section-head,.studio-library:has(#empty:not([hidden])) #summary,.studio-library:has(#empty:not([hidden])) #scenes{display:none}
+.studio-library #empty{width:100%;cursor:pointer}
+.studio-library:has(#empty:not([hidden])) #empty{min-height:0;max-height:100%;margin:0;padding:18px;flex:1;justify-content:center}
