@@ -17,11 +17,11 @@
     "tests/review/completion.spec.cjs": "57a17f75a1562061504efd9c0affeda37b664f7089edc4d4a1c023120d2df0e9",
     "tests/review/dialog-done.spec.cjs": "815cb42141322119b0c2d64c8b33ceb9cf8fb0c19e0435a2c5e25334f41316d7",
     "tests/review/document-preview.spec.cjs": "005715fda5d64a18670ff3f2a43c6519cf10877091a4ed03d5b2954001e8bf37",
-    "tests/review/editor-compatible.spec.cjs": "5aa3faa614d62187f47e128c7cf28060a8090fb121c5e716ec3170c7ff8ca309",
+    "tests/review/editor-compatible.spec.cjs": "0046b87f987d2f03d71e35d615f48433b441f3f896a39a6ce20d924a8d4277c2",
     "tests/review/features.spec.cjs": "85d59d150e421c979586078503a1125ab1ea212273361c767d46723b3e2242aa",
     "tests/review/final-delivery.spec.cjs": "36b7b1d8562118cf6191acfa6c5f184e7439c9973dac5e9fa37a5f16af2b3bd5",
     "tests/review/final-options.json": "fdcf511a5300dc89138d54178915913aeaba24a48eb3a076a51a72e06a54958f",
-    "tests/review/functions-review.spec.cjs": "2c22c0eb2fd7eb15991e16ea08181ba9b867627ad83d09a444c405b0cc1d2b4e",
+    "tests/review/functions-review.spec.cjs": "ae49147b6faeabe1399aee20b0e95522b2c0295e68cfca6ffb83331b0421176b",
     "tests/review/home-menu.spec.cjs": "873ae5e1a84af925a67c65083c1c0e9eb09531c38eda32422f157df6b0c38f20",
     "tests/review/layout.spec.cjs": "3b30053615462e63f3323d7a21b6a76752e90e8c69648e328ccfcd424db19ec7",
     "tests/review/login-route.spec.cjs": "33e0097f2002c7ee9e02ded99e90643489ef8cc450913040c30c87b6dbd5bf19",
@@ -46,5 +46,5 @@
     "tests/review/workspace-update.spec.cjs": "5fb88d8b4f631c8cd77ba423d06cc52fd2c5d60228612f83353e4567a7c65503",
     "tests/site-contract.test.cjs": "23c1f8288e13d6164b6786059ffdc88d979286b7cf307cb0da030d385b8a4b4f"
   },
-  "suiteSha256": "8e7a0da13d4039025071ce19bd7fbd23d81bcf3a32d4833e9c89d35150f2c056"
+  "suiteSha256": "4b716ffdc50c20adf940b551cbf41ded6863c5d19ea115463a6f99d95e65b368"
 }

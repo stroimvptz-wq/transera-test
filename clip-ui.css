@@ -1,2 +1,20 @@
 /* New AI clip workspace uses the site's existing cards and controls. */
 .clip-input-list{display:flex;gap:12px;overflow:auto;max-height:150px;margin:12px 0}.clip-input{display:flex;align-items:center;gap:8px;flex:0 0 auto}.clip-input>img,.clip-input>video{width:96px;height:72px;object-fit:cover;border-radius:8px}.clip-input>span{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}[data-clip-result]>video{display:block;max-width:100%;max-height:40dvh}
+
+/* Only the AI clip page: compact steps, no empty result card. */
+.replacement-shell[data-replacement-tool=clip] .replacement-gallery{flex:0 0 auto;min-height:0;margin:0 0 6px;height:clamp(90px,18vh,160px)}
+.replacement-shell[data-replacement-tool=clip] .replacement-gallery-card img{height:100%;min-height:0;object-fit:cover}
+.replacement-shell[data-replacement-tool=clip] .replacement-tool-workspace{margin-top:0!important}
+.replacement-shell[data-replacement-tool=clip] [data-clip-form]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 16px;align-items:end}
+.replacement-shell[data-replacement-tool=clip] [data-clip-form]>label:first-child,.replacement-shell[data-replacement-tool=clip] [data-clip-form]>label:has(textarea),.replacement-shell[data-replacement-tool=clip] .clip-input-list,.replacement-shell[data-replacement-tool=clip] [data-clip-form]>.muted,.replacement-shell[data-replacement-tool=clip] [data-clip-form]>.actions,.replacement-shell[data-replacement-tool=clip] [data-clip-form]>[role=status]{grid-column:1/-1;margin:0}
+.replacement-shell[data-replacement-tool=clip] .clip-input-list:empty,.replacement-shell[data-replacement-tool=clip] [data-clip-form]>[role=status]:empty{display:none}
+.replacement-shell[data-replacement-tool=clip] [name=clip-prompt]{height:80px;min-height:80px!important;max-height:120px}
+.replacement-shell[data-replacement-tool=clip] [data-clip-form]>.muted{font-size:13px;line-height:1.4}
+.replacement-shell[data-replacement-tool=clip] [data-clip-form]>.actions{display:flex;gap:8px;flex-wrap:wrap}
+.replacement-shell[data-replacement-tool=clip] .replacement-tool-workspace>section{padding:16px!important}
+@media(min-width:901px){.replacement-shell[data-replacement-tool=clip] .legal-footer,.replacement-shell[data-replacement-tool=editor] .legal-footer{margin-top:12px}.replacement-shell[data-replacement-tool=clip] [data-clip-result]{max-height:36vh;overflow:auto}.replacement-shell[data-replacement-tool=clip] [data-clip-result]>video{max-height:26vh}}
+@media(max-width:700px){.replacement-shell[data-replacement-tool=clip] [data-clip-form]{grid-template-columns:minmax(0,1fr)}.replacement-shell[data-replacement-tool=clip] [data-clip-form]>label{grid-column:1/-1}.replacement-shell[data-replacement-tool=clip] .replacement-gallery{height:90px}}
+.replacement-shell[data-replacement-tool=clip] .replacement-gallery-card svg{height:100%;min-height:0;flex:1}
+@media(min-width:901px){.replacement-shell[data-replacement-tool=clip] #content{min-height:0!important}.replacement-shell[data-replacement-tool=clip] .ai-page{min-height:0}.replacement-shell[data-replacement-tool=clip] .legal-footer{margin-top:18px}}
+.replacement-shell[data-replacement-tool=clip] .ai-page>.replacement-gallery{flex:none!important;height:clamp(90px,18vh,160px)!important;min-height:0!important;max-height:160px!important}
+.replacement-shell[data-replacement-tool=clip] .replacement-gallery-card{min-height:0;overflow:hidden}
