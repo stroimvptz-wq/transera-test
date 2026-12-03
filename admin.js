@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=n=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:5}),date=s=>s?new Date(s).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'}):'—',titles={overview:'Обзор',models:'Модели и цены',payments:'AI-платежи и баланс',partners:'Партнёрская программа',promos:'Промокоды',visits:'Посещаемость',events:'Журнал действий'};let section='overview',epoch=0,adminEmail='',catalog=null,paymentRows=[],nextPayment='',partnerOffset=0;
-async function api(service,route,body){if(route.startsWith('/admin/partners')){service='partners';route=route.replace('/admin/partners/resolve','/admin/resolve').replace('/admin/partners','/admin/withdrawals');}const base=window.BUSINESS_PLATFORM?.[service];if(!/^https:\/\/functions\.yandexcloud\.net\/[a-z0-9]+$/.test(base||''))throw Error('Сервис не подключён.');const token=sessionStorage.getItem('business-ai-test2-auth-token');if(!token)throw Error('Войдите в аккаунт на основном сайте.');const [path,query]=route.split('?'),r=await fetch(base+'?route='+encodeURIComponent(path)+(query?'&'+query:''),{method:body?'POST':'GET',headers:{'X-TRANSERA-Token':'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(30000)}),data=await r.json();if(!r.ok||!data.ok)throw Error(data.error||'Не удалось выполнить действие.');return data;}
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=n=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:5}),date=s=>s?new Date(s).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'}):'—',titles={overview:'Обзор',models:'Модели и цены',payments:'AI-платежи и баланс',partners:'Партнёрская программа',promos:'Промокоды',visits:'Посещаемость',events:'Журнал действий'};let adminToken=sessionStorage.getItem('business-ai-test2-auth-token'),section='overview',epoch=0,adminEmail='',catalog=null,paymentRows=[],nextPayment='',partnerOffset=0;
+async function api(service,route,body){if(route.startsWith('/admin/partners')){service='partners';route=route.replace('/admin/partners/resolve','/admin/resolve').replace('/admin/partners','/admin/withdrawals');}const base=window.BUSINESS_PLATFORM?.[service];if(!/^https:\/\/functions\.yandexcloud\.net\/[a-z0-9]+$/.test(base||''))throw Error('Сервис не подключён.');const login=service==='auth'&&route==='/login',token=adminToken;if(!token&&!login)throw Error('Войдите в аккаунт на основном сайте.');const [path,query]=route.split('?'),r=await fetch(base+'?route='+encodeURIComponent(path)+(query?'&'+query:''),{method:body?'POST':'GET',headers:{...(!login&&token?{'X-TRANSERA-Token':'Bearer '+token}:{}),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(30000)}),data=await r.json();if(!r.ok||data.ok===false)throw Error(data.error||'Не удалось выполнить действие.');return data;}
 const metric=(title,value)=>'<div class="metric"><strong>'+esc(value??'—')+'</strong><span>'+esc(title)+'</span></div>';
 function table(headers,rows){return '<div class="table-scroll"><table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';}
 function modal(title,body){$('#admin-dialog-title').textContent=title;$('#admin-dialog-body').innerHTML=body;if(!$('#admin-dialog').open)$('#admin-dialog').showModal();}
@@ -25,5 +25,29 @@ function resolveForm(r,status){modal(status==='paid'?'Подтверждение
 window.BUSINESS_MODERATOR={api,modal,reload:render,isCurrent:n=>n===epoch};
 const meta=document.createElement('div');meta.className='admin-header-meta';meta.innerHTML='<time data-admin-clock></time><a href="index.html#account" data-admin-balance style="color:var(--gold)">—</a>';document.querySelector('main>header').append(meta);function clock(){let zone='Europe/Moscow';try{zone=localStorage.getItem('business-ai-timezone')||zone;new Intl.DateTimeFormat('ru-RU',{timeZone:zone}).format();}catch{zone='Europe/Moscow';}document.querySelector('[data-admin-clock]').textContent=new Date().toLocaleString('ru-RU',{timeZone:zone});}setInterval(clock,30000);clock();
 $('#admin-dialog').addEventListener('click',e=>{if(e.target.closest('[data-admin-close]'))$('#admin-dialog').close();});for(const b of document.querySelectorAll('[data-section]'))b.onclick=()=>{section=b.dataset.section;if(section==='payments'){paymentRows=[];nextPayment='';}partnerOffset=0;void render();};$('#admin-theme').onclick=()=>{const value=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=value;$('#admin-theme').textContent=value==='dark'?'Светлая тема':'Тёмная тема';try{localStorage.setItem('biznes-ai-appearance:'+adminEmail,value);}catch{}};
-(async()=>{try{const data=await api('billing','/admin/access');adminEmail=data.email;$('#admin-access').textContent=adminEmail;void api('billing','/me').then(d=>{if(Number.isSafeInteger(d.availableMicro))document.querySelector('[data-admin-balance]').textContent=num(d.availableMicro/1e6)+' баллов';}).catch(()=>{});try{document.documentElement.dataset.theme=localStorage.getItem('biznes-ai-appearance:'+adminEmail)||'dark';}catch{}await render();}catch(e){$('#admin-access').textContent='Доступ не подтверждён';$('#admin-status').textContent=e.message;}})();
+function showLogin(message=''){
+ epoch++;adminEmail='';catalog=null;paymentRows=[];nextPayment='';partnerOffset=0;
+ $('#admin-login').hidden=false;$('#admin-content').hidden=true;$('#admin-content').replaceChildren();$('#admin-logout').hidden=true;
+ $('#admin-access').textContent='Доступ не подтверждён';$('#admin-title').textContent='Вход администратора';$('#admin-status').textContent='';$('#admin-login-status').textContent=message;
+ document.querySelector('[data-admin-balance]').textContent='—';for(const b of document.querySelectorAll('[data-section]'))b.disabled=true;
+ if($('#admin-dialog').open)$('#admin-dialog').close();$('#admin-dialog-body').replaceChildren();
+}
+async function authorize(identity){
+ // The previous administrator page verified access through this existing protected endpoint.
+ const access=await api('subscriptions','/admin/promos');
+ if(!Array.isArray(access.promos))throw Error('Не удалось проверить права администратора.');
+ const email=identity.user?.email||identity.email;if(!email)throw Error('Не удалось проверить сеанс входа.');
+ adminEmail=email;$('#admin-access').textContent=email;$('#admin-login').hidden=true;$('#admin-content').hidden=false;$('#admin-logout').hidden=false;$('#admin-login-status').textContent='';
+ for(const b of document.querySelectorAll('[data-section]'))b.disabled=false;
+ void api('billing','/me').then(d=>{if(adminEmail===email&&Number.isSafeInteger(d.availableMicro))document.querySelector('[data-admin-balance]').textContent=num(d.availableMicro/1e6)+' баллов';}).catch(()=>{});
+ try{document.documentElement.dataset.theme=localStorage.getItem('biznes-ai-appearance:'+email)||'dark';}catch{}
+ await render();
+}
+$('#admin-login-form').addEventListener('submit',async event=>{
+ event.preventDefault();const form=event.currentTarget,button=form.querySelector('button');if(button.disabled)return;button.disabled=true;$('#admin-login-status').textContent='Проверяем доступ…';
+ try{const data=await api('auth','/login',{email:form.elements.email.value.trim(),password:form.elements.password.value});if(!data.token)throw Error('Сервер не вернул токен');adminToken=data.token;await authorize(data);form.elements.password.value='';}
+ catch(error){adminToken=null;showLogin(error.message);}finally{button.disabled=false;}
+});
+$('#admin-logout').addEventListener('click',()=>{adminToken=null;$('#admin-login-form').reset();showLogin('Вы вышли');});
+(async()=>{showLogin();if(!adminToken)return;try{await authorize(await api('auth','/me'));}catch(error){adminToken=null;showLogin(error.message);}})();
 })();

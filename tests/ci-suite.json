@@ -4,6 +4,7 @@
     ".github/workflows/deploy.yml": "82edf6352f1da86e05bc29b5d6c6f45c53b9d8668f69f9ab64cbeb28bdc75621",
     "playwright.config.cjs": "5eaee8542caabfda97484525b28a267eae482de1c6b4ddfc0916fb6adccea77e",
     "tests/review/access.spec.cjs": "8a2ee123879cd7a98641002f86d27f8646c53a6be566ad4dcb3904b4e31863df",
+    "tests/review/admin-login-restore.spec.cjs": "82ba67ed060b7a7120044224751f77cd282a6f1288d21a12f9d9b6d53df5ba92",
     "tests/review/ai-payment-return.spec.cjs": "42e6f9c7283ae5dc4306f2136a74aef3e4d739d4428a66198ac2f8c22a94172a",
     "tests/review/animate-tool.spec.cjs": "88debbbacdd514d72c541e97dd1e84c28855eafc805b3f36159482746ee75da5",
     "tests/review/approved-polish.spec.cjs": "19b243c428fc89ca8d76854ca443c83f08a029458735d0012df7196ad019d894",
@@ -21,7 +22,7 @@
     "tests/review/features.spec.cjs": "85d59d150e421c979586078503a1125ab1ea212273361c767d46723b3e2242aa",
     "tests/review/final-delivery.spec.cjs": "36b7b1d8562118cf6191acfa6c5f184e7439c9973dac5e9fa37a5f16af2b3bd5",
     "tests/review/final-options.json": "fdcf511a5300dc89138d54178915913aeaba24a48eb3a076a51a72e06a54958f",
-    "tests/review/functions-review.spec.cjs": "9d6a294ee2e881ae2e3d3e2bca0ea493d0634e77e16c80a747b69c6529222431",
+    "tests/review/functions-review.spec.cjs": "dcc1717ff4dc51e3dd4ed393805c0973fb7e7dede78c6fe138bd425cd497503c",
     "tests/review/home-menu.spec.cjs": "873ae5e1a84af925a67c65083c1c0e9eb09531c38eda32422f157df6b0c38f20",
     "tests/review/layout.spec.cjs": "3b30053615462e63f3323d7a21b6a76752e90e8c69648e328ccfcd424db19ec7",
     "tests/review/login-route.spec.cjs": "33e0097f2002c7ee9e02ded99e90643489ef8cc450913040c30c87b6dbd5bf19",
@@ -46,5 +47,5 @@
     "tests/review/workspace-update.spec.cjs": "5fb88d8b4f631c8cd77ba423d06cc52fd2c5d60228612f83353e4567a7c65503",
     "tests/site-contract.test.cjs": "23c1f8288e13d6164b6786059ffdc88d979286b7cf307cb0da030d385b8a4b4f"
   },
-  "suiteSha256": "2bbb221d95b34ff49710e135c149d3cb98e3f52017a02a49c3868ebe78abef46"
+  "suiteSha256": "c0811767d547dbccdbd6900eb4ceffa3845e433aaafb696a46647f6e5b1c5b5b"
 }
