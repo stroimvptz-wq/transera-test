@@ -4,3 +4,11 @@ html,body{height:100%;overflow:hidden}body[data-page=editor] .editor-main{height
 @media(max-width:700px){.studio-menubar{padding:8px;gap:6px}.studio-menubar>strong{display:none}.studio-menubar>button{font-size:12px;min-height:36px}.studio-middle{display:flex;flex-direction:column;overflow:auto;min-height:0;overscroll-behavior:contain}.studio-rail{flex-direction:row;flex:none;position:sticky;top:0;background:var(--panel);z-index:2;border-right:0;border-bottom:1px solid var(--line);padding:4px;justify-content:space-around}.studio-rail>button{min-width:44px;min-height:44px;font-size:18px}.studio-rail span{font-size:12px}.studio-library{flex:none;min-height:150px;max-height:none;overflow:visible;padding:12px}.studio-view{flex:none;height:270px;min-height:270px;padding:12px}.studio-timeline{height:170px;padding:8px;flex-shrink:0}.timeline-scroll{height:120px}.timeline-head{font-size:12px;gap:6px;align-items:center}.timeline-head span{display:none}.timeline-head button{min-height:36px}.studio-export .export,.studio-export .download{font-size:12px}.studio-view #export-support,.studio-view #export-note{display:none}}
 html,body[data-page=editor]{height:100%!important;max-height:100%!important;overflow:hidden!important}body[data-page=editor] .editor-main{display:flex!important;flex-direction:column;overflow:hidden!important;max-height:100%!important}
 button[data-editor-done]{font-size:14px;line-height:1.35;min-height:38px;padding:8px 16px;border-radius:10px;width:auto}
+/* Keep the editor's library, preview and tracks inside the site's editor page. */
+@media(min-width:701px){
+ .studio-middle{grid-template-columns:54px minmax(160px,.7fr) minmax(220px,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden}
+ .studio-view{grid-column:auto;height:auto;min-height:0;overflow:hidden}
+ .studio-library{min-height:0;overflow:auto}
+ .studio-view #export-support,.studio-view #export-note{display:none}
+ .studio-view .canvas-wrap{min-height:70px!important}
+}
